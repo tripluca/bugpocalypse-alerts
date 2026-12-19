@@ -7,7 +7,7 @@
     {
       "id": "2026-12-dirty-wrap",
       "date": "2026-12-16",
-      "title": "Dirty Wrap: Linux kTLS flaw gives local users root",
+      "title": "Linux: any user on your server can become admin (Dirty Wrap)",
       "plain_risk": "Anyone who gets a foothold on your server, even through one weak app, can take full control of it.",
       "tldr": "Any local user (or a container) can become root on most Linux kernels since 2018.",
       "cve": [
@@ -27,7 +27,7 @@
     {
       "id": "2026-12-supabase-open-read-policy",
       "date": "2026-12-19",
-      "title": "Supabase: a row-level security policy with USING (true) leaks the table to anyone",
+      "title": "Supabase: one open setting lets anyone read your users' data",
       "plain_risk": "Strangers can download your users' emails and personal data without logging in.",
       "tldr": "A USING (true) policy lets anyone with your public anon key read the whole table.",
       "cve": [],
@@ -44,7 +44,7 @@
     {
       "id": "2026-12-login-link-rate-limit",
       "date": "2026-12-19",
-      "title": "Login and magic-link endpoints without a rate limit",
+      "title": "Login pages: bots can flood your users with login emails",
       "plain_risk": "Bots can flood your users with fake login emails and get your site's email blocked as spam.",
       "tldr": "Unlimited login-link requests let bots spam leaked emails and burn your mail quota.",
       "cve": [],
@@ -62,7 +62,7 @@
     {
       "id": "2026-12-vite-dev-server-rce",
       "date": "2026-12-11",
-      "title": "Vite dev server remote code execution, exploited in the wild",
+      "title": "Vite dev server: attackers are taking over exposed machines",
       "plain_risk": "Attackers are already using this to take over servers and steal the keys of AI coding tools.",
       "tldr": "A Vite dev server reachable from the internet can be taken over. Exploited now.",
       "cve": [
@@ -82,7 +82,7 @@
     {
       "id": "2026-12-node26-json-parse",
       "date": "2026-12-17",
-      "title": "Node.js 26: remote code execution via JSON.parse",
+      "title": "Node.js 26: one crafted request can take over your app",
       "plain_risk": "One crafted request from anywhere on the internet can be enough to take over your app.",
       "tldr": "Node 26 below 26.15.1 can be taken over by sending crafted JSON.",
       "cve": [
