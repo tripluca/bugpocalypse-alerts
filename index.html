@@ -14,7 +14,7 @@ header h1{font-size:2rem;margin:.2rem 0}.lead{font-size:1.1rem;max-width:46rem;m
 button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.5rem 1rem;font:inherit;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem;border-top:5px solid var(--sevc)}
-.card h3{font-size:1.05rem;margin:0;line-height:1.3}.tldr{margin:0}.meta{color:var(--mute);font-size:.85rem}
+.card h3{font-size:1.05rem;margin:0;line-height:1.3}.tldr{margin:0;color:var(--mute);font-size:.92rem}.risk{margin:0;font-size:1.05rem;font-weight:600}.risk::before{content:'⚠️ In plain words: ';font-weight:400;color:var(--mute);font-size:.85rem;display:block}.meta{color:var(--mute);font-size:.85rem}
 .sev{display:inline-block;padding:0 .5rem;border-radius:4px;font-size:.75rem;font-weight:700;text-transform:uppercase;color:#fff;background:var(--sevc)}
 .critical{--sevc:#9b1c1c}.high{--sevc:#c2410c}.medium{--sevc:#b88a00}.low{--sevc:#4b5563}
 details{margin-top:auto;border-top:1px solid var(--line);padding-top:.5rem}summary{cursor:pointer;color:var(--accent);font-weight:600}
@@ -28,7 +28,7 @@ a{color:var(--accent)}footer{margin-top:2.5rem;color:var(--mute);font-size:.9rem
 <div class="pills"><span class="pill" id="updated"></span><span class="pill">Checked daily · new entries only when something matters</span><span class="pill">Only issues with a public fix</span><span class="pill">No exploit code</span></div>
 </header>
 <section class="how">
-<div class="box"><h2>👀 If you're a person</h2><p>Skim the cards below. Red and orange matter most. Open "Check &amp; fix" on any card that sounds like your setup: it gives a harmless command to see if you're affected, and what the fix might break.</p></div>
+<div class="box"><h2>👀 If you're a person</h2><p>Skim the cards below: each one says in plain words what could happen to you. Red and orange matter most. Open "Check &amp; fix" on any card that sounds like your setup: it gives a harmless command to see if you're affected, and what the fix might break.</p></div>
 <div class="box agent"><h2>🤖 Give it to your AI agent</h2><p>Running Claude Code, Codex or similar on your server? Paste this into its instructions file (e.g. <code>CLAUDE.md</code>). It will check your machine against new entries and ask you before changing anything.</p>
 <pre id="prompt">## Security notes feed
 Once a day, read https://tripluca.github.io/bugpocalypse-alerts/entries.json
@@ -51,7 +51,7 @@ fetch('entries.json').then(r=>r.json()).then(d=>{
  const es=[...d.entries].sort((a,b)=>b.date.localeCompare(a.date)||order[a.severity]-order[b.severity]);
  document.getElementById('list').innerHTML=es.map(e=>`<article class="card ${esc(e.severity)}">
  <div class="meta"><span class="sev">${esc(e.severity)}</span> ${esc(e.date)}${e.cve.length?' · '+e.cve.map(esc).join(', '):''}</div>
- <h3>${esc(e.title)}</h3><p class="tldr">${esc(e.tldr)}</p>
+ <h3>${esc(e.title)}</h3><p class="risk">${esc(e.plain_risk)}</p><p class="tldr">${esc(e.tldr)}</p>
  <div class="meta">Status: ${esc(e.status)}</div>
  <details><summary>Check &amp; fix</summary><dl>
  <dt>Who is affected</dt><dd>${esc(e.affects)}</dd>

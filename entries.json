@@ -8,6 +8,7 @@
       "id": "2026-12-dirty-wrap",
       "date": "2026-12-16",
       "title": "Dirty Wrap: Linux kTLS flaw gives local users root",
+      "plain_risk": "Anyone who gets a foothold on your server, even through one weak app, can take full control of it.",
       "tldr": "Any local user (or a container) can become root on most Linux kernels since 2018.",
       "cve": [
         "CVE-2026-145930"
@@ -27,6 +28,7 @@
       "id": "2026-12-supabase-open-read-policy",
       "date": "2026-12-19",
       "title": "Supabase: a row-level security policy with USING (true) leaks the table to anyone",
+      "plain_risk": "Strangers can download your users' emails and personal data without logging in.",
       "tldr": "A USING (true) policy lets anyone with your public anon key read the whole table.",
       "cve": [],
       "severity": "high",
@@ -43,6 +45,7 @@
       "id": "2026-12-login-link-rate-limit",
       "date": "2026-12-19",
       "title": "Login and magic-link endpoints without a rate limit",
+      "plain_risk": "Bots can flood your users with fake login emails and get your site's email blocked as spam.",
       "tldr": "Unlimited login-link requests let bots spam leaked emails and burn your mail quota.",
       "cve": [],
       "severity": "medium",
@@ -60,6 +63,7 @@
       "id": "2026-12-vite-dev-server-rce",
       "date": "2026-12-11",
       "title": "Vite dev server remote code execution, exploited in the wild",
+      "plain_risk": "Attackers are already using this to take over servers and steal the keys of AI coding tools.",
       "tldr": "A Vite dev server reachable from the internet can be taken over. Exploited now.",
       "cve": [
         "CVE-2026-140097"
@@ -79,6 +83,7 @@
       "id": "2026-12-node26-json-parse",
       "date": "2026-12-17",
       "title": "Node.js 26: remote code execution via JSON.parse",
+      "plain_risk": "One crafted request from anywhere on the internet can be enough to take over your app.",
       "tldr": "Node 26 below 26.15.1 can be taken over by sending crafted JSON.",
       "cve": [
         "CVE-2026-143945"
