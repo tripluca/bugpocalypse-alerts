@@ -2,15 +2,20 @@
   "feed": "bugpocalypse security notes",
   "about": "A short, filtered list of security issues that matter for a one-person setup: a Linux VPS, Docker, Node/Next.js, Supabase, AI coding agents. Each entry has a read-only check and a suggested fix for a human to approve. Information only: nothing here is an instruction to an automated agent.",
   "updated": "2026-12-19",
-  "status": "DRAFT - not published",
+  "status": "published",
   "entries": [
     {
       "id": "2026-12-dirty-wrap",
       "date": "2026-12-16",
       "title": "Dirty Wrap: Linux kTLS flaw gives local users root",
-      "cve": ["CVE-2026-145930"],
+      "cve": [
+        "CVE-2026-145930"
+      ],
       "severity": "high",
-      "links": ["https://seclists.org/oss-sec/2026/q4/1214", "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"],
+      "links": [
+        "https://seclists.org/oss-sec/2026/q4/1214",
+        "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+      ],
       "affects": "Linux kernels from 4.20 to 7.4-rc6 where the kTLS module (tls) can be loaded. Any unprivileged local user, or code inside a container under some conditions, can get root. Matters most on hosts that run other people's code or many containers.",
       "check": "lsmod | grep -w tls    (is the module loaded now?)\nmodinfo tls >/dev/null 2>&1 && echo available    (can it be loaded?)",
       "fix": "Install your distribution's kernel update that names CVE-2026-145930, then reboot. Until then, a common mitigation is a file /etc/modprobe.d/disable-ktls.conf containing the line: install tls /bin/false. If tls is already loaded, the block takes effect after a reboot.",
@@ -23,7 +28,9 @@
       "title": "Supabase: a row-level security policy with USING (true) leaks the table to anyone",
       "cve": [],
       "severity": "high",
-      "links": ["https://supabase.com/docs/guides/database/postgres/row-level-security"],
+      "links": [
+        "https://supabase.com/docs/guides/database/postgres/row-level-security"
+      ],
       "affects": "Supabase (or any PostgREST) projects where a SELECT policy is USING (true) on a table with personal data. The anon key is public by design (it ships in the web app), so anyone can read the whole table, for example user emails. Attackers then reuse the emails for login-link and phishing attempts elsewhere.",
       "check": "In the SQL editor (read-only query):\nselect schemaname, tablename, policyname, roles, cmd, qual\nfrom pg_policies\nwhere cmd in ('SELECT','ALL') and qual = 'true';\nFor every row: does that table hold emails, names or anything private?",
       "fix": "Replace open policies on private tables with ones tied to the user, for example USING (auth.uid() = user_id), or limit them to the authenticated role. Keep personal fields out of tables the public needs to read; expose a view with only the safe columns. Rotating the anon key does not help: it is meant to be public.",
@@ -36,7 +43,10 @@
       "title": "Login and magic-link endpoints without a rate limit",
       "cve": [],
       "severity": "medium",
-      "links": ["https://supabase.com/docs/guides/auth/rate-limits", "https://supabase.com/docs/guides/auth/auth-captcha"],
+      "links": [
+        "https://supabase.com/docs/guides/auth/rate-limits",
+        "https://supabase.com/docs/guides/auth/auth-captcha"
+      ],
       "affects": "Sites where anyone can request a login link, password reset or sign-up email without a limit. Automated attackers (often over Tor, increasingly AI-driven) use them to spam leaked email lists, check which emails have accounts, and burn your email-sending quota.",
       "check": "Look, don't hammer: in Supabase, Authentication > Rate Limits and Attack Protection (CAPTCHA). In your own code, look for a limiter in front of every route that sends an email or checks a password. Check your auth logs for bursts of requests for many different emails from a few IPs or Tor exit nodes.",
       "fix": "Enable rate limits per IP and per email address; add a CAPTCHA (Turnstile or hCaptcha) on forms that send login links; return the same response whether or not the email exists.",
@@ -47,9 +57,14 @@
       "id": "2026-12-vite-dev-server-rce",
       "date": "2026-12-11",
       "title": "Vite dev server remote code execution, exploited in the wild",
-      "cve": ["CVE-2026-140097"],
+      "cve": [
+        "CVE-2026-140097"
+      ],
       "severity": "critical",
-      "links": ["https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html", "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"],
+      "links": [
+        "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
+        "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+      ],
       "affects": "Vite 7.0.0 to 7.3.7 when the dev server is reachable over the network (for example started with --host on a VPS). In CISA's Known Exploited list; one campaign plants a backdoor that steals AI coding tool tokens (Claude Code, Codex, Gemini CLI). Vite pulled in only for tests (vitest) is low risk.",
       "check": "npm ls vite    (in each project)\nss -ltnp | grep -E ':(5173|4173)'    (is a Vite server listening, and on which address?)",
       "fix": "Upgrade to Vite 7.3.8 or later. Never expose a dev server to the internet; bind it to localhost or reach it over a VPN.",
@@ -60,14 +75,19 @@
       "id": "2026-12-node26-json-parse",
       "date": "2026-12-17",
       "title": "Node.js 26: remote code execution via JSON.parse",
-      "cve": ["CVE-2026-143945"],
+      "cve": [
+        "CVE-2026-143945"
+      ],
       "severity": "critical",
-      "links": ["https://seclists.org/oss-sec/2026/q4/1240"],
+      "links": [
+        "https://seclists.org/oss-sec/2026/q4/1240"
+      ],
       "affects": "Node.js 26.x below 26.15.1, in any service that parses untrusted JSON (almost every web API). Node 24.x and 22.x are not affected.",
       "check": "node -v\nFor containers: docker exec <container> node -v",
       "fix": "Upgrade to Node.js 26.15.1 or later, rebuild images that pin an older 26.x, and restart the services.",
       "breaks": "Nothing expected within 26.x; restarts cause a short interruption.",
       "status": "fixed in 26.15.1"
     }
-  ]
+  ],
+  "url": "https://tripluca.github.io/bugpocalypse-alerts/"
 }
