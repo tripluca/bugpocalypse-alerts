@@ -70,14 +70,16 @@
       ],
       "severity": "critical",
       "links": [
+        "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+        "https://censys.com/advisory/cve-2026-140097/",
         "https://securityaffairs.com/205403/security/u-s-cisa-adds-vite-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
         "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
       ],
-      "affects": "Vite 7.0.0 to 7.3.7 when the dev server is reachable over the network (for example started with --host on a VPS). In CISA's Known Exploited list; one campaign plants a backdoor that steals AI coding tool tokens (Claude Code, Codex, Gemini CLI). Vite pulled in only for tests (vitest) is low risk.",
+      "affects": "Vite 4.0.0 to 6.4.5, 7.0.0 to 7.3.7, 8.0.0 to 8.1.6, 8.2.0 to 8.2.4 and 8.3.0 to 8.3.6 (also vite-plus 1.5.0 and earlier), when the dev server is reachable over the network: started with --host or server.host, or published through a reverse proxy or tunnel. In CISA's Known Exploited list; one campaign plants a backdoor that steals AI coding tool tokens (Claude Code, Codex, Gemini CLI). Vite pulled in only for tests (vitest) is low risk. Corrected 22 Dec: this entry first listed only 7.x.",
       "check": "npm ls vite    (in each project)\nss -ltnp | grep -E ':(5173|4173)'    (is a Vite server listening, and on which address?)",
-      "fix": "Upgrade to Vite 7.3.8 or later. Never expose a dev server to the internet; bind it to localhost or reach it over a VPN.",
-      "breaks": "Rarely anything within 7.x; run the test suite after upgrading.",
-      "status": "fixed in 7.3.8"
+      "fix": "Upgrade to Vite 6.4.6, 7.3.8, 8.1.7, 8.2.6 or 8.3.7, or later (8.2.5 is named in the advisory but was never published on npm). Vite 4 and 5 get no fix: move to 6.4.6 or later. vite-plus: 1.5.1. Never expose a dev server to the internet; bind it to localhost or reach it over a VPN.",
+      "breaks": "Rarely anything within the same major version; moving from Vite 4 or 5 to 6 can need config changes. Run the test suite after upgrading.",
+      "status": "fixed in 6.4.6, 7.3.8, 8.1.7, 8.2.6, 8.3.7; no fix for 4.x and 5.x"
     },
     {
       "id": "2026-12-node26-json-parse",
